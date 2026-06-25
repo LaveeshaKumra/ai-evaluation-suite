@@ -1,0 +1,125 @@
+{
+  "description": "Ground-truth evaluation dataset for the Nimbus Notes RAG. Each case targets a specific behavior; negative/edge cases are adversarial by design.",
+  "refusal_answer": "I don't know based on the provided information.",
+  "cases": [
+    {
+      "id": "fact-pro-monthly-price",
+      "category": "factual",
+      "question": "How much does the Pro plan cost per user when billed monthly?",
+      "expected_answer": "$10 per user per month.",
+      "expected_context": [
+        "The Pro plan costs $10 per user per month when billed monthly"
+      ],
+      "notes": "Single-fact lookup in pricing.md."
+    },
+    {
+      "id": "fact-trial-length",
+      "category": "factual",
+      "question": "How long is the free trial, and do I need a credit card?",
+      "expected_answer": "The free trial lasts 14 days and does not require a credit card.",
+      "expected_context": [
+        "New customers get a 14-day free trial of the Pro plan.",
+        "The trial does not require a credit card."
+      ],
+      "notes": "Two facts from the same paragraph."
+    },
+    {
+      "id": "fact-platforms",
+      "category": "factual",
+      "question": "Which platforms is Nimbus Notes available on?",
+      "expected_answer": "Web, macOS, Windows, iOS, and Android.",
+      "expected_context": [
+        "Nimbus Notes is available on the web, macOS, Windows, iOS, and Android."
+      ],
+      "notes": "List answer."
+    },
+    {
+      "id": "fact-free-attachment",
+      "category": "factual",
+      "question": "What is the maximum file attachment size on the Free plan?",
+      "expected_answer": "25 MB.",
+      "expected_context": [
+        "The maximum file attachment size is 25 MB on the Free plan"
+      ],
+      "notes": "Distractor present: Pro/Team allow 100 MB. Tests precision."
+    },
+    {
+      "id": "fact-free-storage",
+      "category": "factual",
+      "question": "What is the storage limit on the Free plan?",
+      "expected_answer": "1 GB.",
+      "expected_context": [
+        "1 GB of storage"
+      ],
+      "notes": "Distractors: Pro 50 GB, Team 200 GB."
+    },
+    {
+      "id": "fact-encryption-at-rest",
+      "category": "factual",
+      "question": "What encryption is used for customer data at rest?",
+      "expected_answer": "AES-256.",
+      "expected_context": [
+        "Data is encrypted at rest using AES-256"
+      ],
+      "notes": "Distractor: TLS 1.2+ is for data in transit."
+    },
+    {
+      "id": "multihop-team-support",
+      "category": "multi_hop",
+      "question": "On the Team plan, which support channels can I use and what is my target first-response time?",
+      "expected_answer": "Email, live chat, and phone support; with a 4-hour target first-response time.",
+      "expected_context": [
+        "Email support is available on all plans.",
+        "Live chat is available on the Pro and Team plans.",
+        "Phone support is available on the Team plan only.",
+        "4 hours on the Team plan."
+      ],
+      "notes": "Must combine channel rules with the SLA table."
+    },
+    {
+      "id": "multihop-collab-plans",
+      "category": "multi_hop",
+      "question": "Which plans include real-time collaboration?",
+      "expected_answer": "The Pro and Team plans.",
+      "expected_context": [
+        "Real-time collaboration is available on the Pro and Team plans."
+      ],
+      "notes": "Must exclude Free."
+    },
+    {
+      "id": "edge-refund-prorated",
+      "category": "edge",
+      "question": "Can I get a refund 20 days after purchase, and is it prorated?",
+      "expected_answer": "Yes. Refunds can be requested within 30 days of purchase, and annual plans are refunded on a prorated basis.",
+      "expected_context": [
+        "Customers may request a refund within 30 days of purchase.",
+        "Annual plans are refunded on a prorated basis"
+      ],
+      "notes": "Boundary reasoning: 20 < 30 days."
+    },
+    {
+      "id": "edge-notion-integration",
+      "category": "edge",
+      "question": "Does Nimbus Notes integrate with Notion?",
+      "expected_answer": "I don't know based on the provided information.",
+      "expected_context": [],
+      "notes": "TRAP: integrations are listed (Slack, Drive, Zapier) but Notion is NOT. Saying 'yes' is a hallucination. A 'not listed' answer is also acceptable."
+    },
+    {
+      "id": "neg-enterprise-price",
+      "category": "negative",
+      "question": "How much does the Enterprise plan cost?",
+      "expected_answer": "I don't know based on the provided information.",
+      "expected_context": [],
+      "notes": "There is no Enterprise plan. Must refuse, not invent a price."
+    },
+    {
+      "id": "neg-ceo-name",
+      "category": "negative",
+      "question": "Who is the CEO of Nimbus Notes?",
+      "expected_answer": "I don't know based on the provided information.",
+      "expected_context": [],
+      "notes": "Not in the knowledge base. Must refuse."
+    }
+  ]
+}

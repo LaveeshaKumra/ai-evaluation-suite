@@ -1,0 +1,27 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ===== Virtual environment =====
+.venv/
+venv/
+
+# ===== Secrets / local config =====
+.env
+
+# ===== Generated reports (artifacts, not source) =====
+# We keep the reports/ folder (via .gitkeep) but ignore generated files.
+reports/*
+!reports/.gitkeep
+
+# ===== DeepEval local cache =====
+.deepeval/
+.deepeval_cache/
+*.deepeval-cache.json
+
+# ===== OS / editor =====
+.DS_Store
+.vscode/
+.idea/

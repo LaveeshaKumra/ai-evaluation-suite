@@ -1,0 +1,11 @@
+# Quality-gate thresholds.
+
+[metric_thresholds]
+Faithfulness        = 0.7
+AnswerRelevancy     = 0.5
+ContextualPrecision = 0.6
+ContextualRecall    = 0.5
+
+[gate]
+min_case_pass_rate           = 0.6
+require_all_negatives_refuse = true
